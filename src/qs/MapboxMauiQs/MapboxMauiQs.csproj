@@ -1,11 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <Import Condition="EXISTS('MapboxMauiQs.props')"
-          Project="MapboxMauiQs.props" />
-  <Import Condition="EXISTS('MapboxMauiQs.targets')"
-          Project="MapboxMauiQs.targets" />
+  <Import Condition="EXISTS('MapboxMauiQs.props')" Project="MapboxMauiQs.props" />
+  <Import Condition="EXISTS('MapboxMauiQs.targets')" Project="MapboxMauiQs.targets" />
   <PropertyGroup>
-    <TargetFrameworks>net8.0-android;net8.0-ios;</TargetFrameworks>
-    <OutputType>Exe</OutputType>
+	  <TargetFrameworks>
+		  net11.0-android;
+		  net11.0-ios;
+	  </TargetFrameworks>    
+	<OutputType>Exe</OutputType>
     <RootNamespace>MapboxMauiQs</RootNamespace>
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
@@ -36,31 +37,24 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- App Icon -->
-    <MauiIcon Include="Resources\AppIcon\appicon.svg"
-              ForegroundFile="Resources\AppIcon\appiconfg.svg"
-              Color="#512BD4" />
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 
     <!-- Splash Screen -->
-    <MauiSplashScreen Include="Resources\Splash\splash.svg"
-                      Color="#512BD4"
-                      BaseSize="128,128" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
 
     <!-- Images -->
     <MauiImage Include="Resources\Images\*" />
-    <MauiImage Update="Resources\Images\dotnet_bot.svg"
-               BaseSize="168,208" />
+    <MauiImage Update="Resources\Images\dotnet_bot.svg" BaseSize="168,208" />
 
     <!-- Custom Fonts -->
     <MauiFont Include="Resources\Fonts\*" />
 
     <!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
-    <MauiAsset Include="Resources\Raw\**"
-               LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="..\..\libs\Mapbox.Maui\*.cs"
-             Exclude="..\..\libs\Mapbox.Maui\usings.cs">
+    <Compile Include="..\..\libs\Mapbox.Maui\*.cs" Exclude="..\..\libs\Mapbox.Maui\usings.cs">
       <Link>Shared\%(Filename)%(Extension)</Link>
     </Compile>
     <Compile Include="..\..\libs\Mapbox.Maui\usings.cs">
@@ -75,15 +69,13 @@
   <!-- Android -->
   <ItemGroup Condition="$(TargetFramework.StartsWith('net8.0-android')) != true">
     <Compile Remove="**\**\*.Android.cs" />
-    <None Include="**\**\*.Android.cs"
-          Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+    <None Include="**\**\*.Android.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
   </ItemGroup>
 
   <!-- Both iOS and Mac Catalyst -->
   <ItemGroup Condition="$(TargetFramework.StartsWith('net8.0-ios')) != true AND $(TargetFramework.StartsWith('net8.0-maccatalyst')) != true">
     <Compile Remove="**\**\*.MaciOS.cs" />
-    <None Include="**\**\*.MaciOS.cs"
-          Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+    <None Include="**\**\*.MaciOS.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
   </ItemGroup>
 
   <!-- iOS -->
@@ -96,33 +88,26 @@
     <None Remove="Resources\Images\ic_taxi_top.png" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls"
-                      Version="8.0.100" />
-    <PackageReference Update="Microsoft.Maui.Controls.Compatibility"
-                      Version="8.0.100" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Debug"
-                      Version="9.0.0" />
-    <PackageReference Include="Xamarin.Build.Download"
-                      Version="0.11.4" />
-    <PackageReference Include="GeoJSON.Text"
-                      Version="1.1.0" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+    <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="8.0.100" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+    <PackageReference Include="Xamarin.Build.Download" Version="0.11.6" />
+    <PackageReference Include="GeoJSON.Text" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
       <PackageReference Include="Com.Mapbox.Maps.AndroidNdk27" Version="11.15.2" />
-      <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.5.0.3" />
-      <PackageReference Include="Xamarin.AndroidX.Activity.Ktx" Version="1.10.1.1" />
-      <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.9.2.1" />
-      <PackageReference Include="Xamarin.AndroidX.SavedState.SavedState.Ktx" Version="1.3.1.1" />
+      <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.7.0" />
+      <PackageReference Include="Xamarin.AndroidX.Activity.Ktx" Version="1.13.0.1" />
+      <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.11.0.1" />
+      <PackageReference Include="Xamarin.AndroidX.SavedState.SavedState.Ktx" Version="1.5.0.1" />
     <Compile Include="..\..\libs\Mapbox.Maui\Platforms\Android\**\**\*.cs">
       <Link>Platforms\Android\Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
     </Compile>
   </ItemGroup>
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
-    <PackageReference Include="MapboxMapsObjC.iOS"
-                      Version="11.8.0" />
-    <PackageReference Include="MapboxMaps.iOS"
-                      Version="11.8.0" />
+    <PackageReference Include="MapboxMapsObjC.iOS" Version="11.8.0" />
+    <PackageReference Include="MapboxMaps.iOS" Version="11.8.0" />
 
     <Compile Include="..\..\libs\Mapbox.Maui\Platforms\iOS\**\**\*.cs">
       <Link>Platforms\iOS\Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
@@ -140,8 +125,7 @@
     <CodesignKey>Apple Development: Created via API (X3MP9CYJPQ)</CodesignKey>
     <CodesignProvision>VS: WildCard Development</CodesignProvision>
   </PropertyGroup>
-  <Target Name="DisplayMessages"
-          BeforeTargets="PrepareForILLink">
+  <Target Name="DisplayMessages" BeforeTargets="PrepareForILLink">
     <Message Text="Project File Name = $(Configuration)|$(TargetFramework)|$(Platform)" />
   </Target>
   <!-- <PropertyGroup Condition="$(TargetFramework.Contains('-ios'))">
@@ -151,8 +135,7 @@
     <MonoDevelop>
       <Properties>
         <Policies>
-          <DotNetNamingPolicy DirectoryNamespaceAssociation="None"
-                              ResourceNamePolicy="FileFormatDefault" />
+          <DotNetNamingPolicy DirectoryNamespaceAssociation="None" ResourceNamePolicy="FileFormatDefault" />
         </Policies>
       </Properties>
     </MonoDevelop>
